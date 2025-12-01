@@ -1,1 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Journal - Holistic Trader's OS</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        nexus: {
+                            bg: '#0f1115',
+                            card: '#181b21',
+                            border: '#2a2e37',
+                            primary: '#3b82f6',
+                            accent: '#8b5cf6',
+                            success: '#10b981',
+                            danger: '#ef4444',
+                            warning: '#f59e0b',
+                            text: '#e2e8f0',
+                            muted: '#94a3b8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Marked.js -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body
+    class="bg-nexus-bg text-nexus-text font-sans antialiased h-screen overflow-hidden flex selection:bg-nexus-primary selection:text-white">
+
+    <!-- Sidebar -->
+    <aside
+        class="w-64 bg-nexus-card border-r border-nexus-border flex-shrink-0 flex flex-col transition-all duration-300"
+        id="sidebar">
+        <div class="p-6 flex items-center gap-3 border-b border-nexus-border">
+            <div
+                class="w-8 h-8 rounded bg-gradient-to-br from-nexus-primary to-nexus-accent flex items-center justify-center text-white font-bold">
+                N
+            </div>
+            <h1 class="text-xl font-bold tracking-tight">NEXUS <span class="text-nexus-primary">OS</span></h1>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            <button data-module="dashboard"
+                class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-nexus-muted hover:bg-nexus-border hover:text-white transition-colors group active">
+                <i class="fa-solid fa-chart-line w-5 text-center group-hover:text-nexus-primary transition-colors"></i>
+                <span class="font-medium">Dashboard</span>
+            </button>
+
+            <div class="pt-4 pb-2 px-3 text-xs font-bold text-nexus-muted uppercase tracking-wider">Trading</div>
+            <button data-module="journal"
+                class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-nexus-muted hover:bg-nexus-border hover:text-white transition-colors group">
+                <i
+                    class="fa-solid fa-book-journal-whills w-5 text-center group-hover:text-nexus-primary transition-colors"></i>
+                <span class="font-medium">Trade Journal</span>
+            </button>
+            <button data-module="analytics"
+                class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-nexus-muted hover:bg-nexus-border hover:text-white transition-colors group">
+                <i
+                    class="fa-solid fa-magnifying-glass-chart w-5 text-center group-hover:text-nexus-primary transition-colors"></i>
+                <span class="font-medium">Analytics</span>
+            </button>
+
+            <div class="pt-4 pb-2 px-3 text-xs font-bold text-nexus-muted uppercase tracking-wider">Life</div>
+            <button data-module="tracker"
+                class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-nexus-muted hover:bg-nexus-border hover:text-white transition-colors group">
+                <i class="fa-solid fa-bullseye w-5 text-center group-hover:text-nexus-accent transition-colors"></i>
+                <span class="font-medium">Goals & Habits</span>
+            </button>
+            <button data-module="finance"
+                class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-nexus-muted hover:bg-nexus-border hover:text-white transition-colors group">
+                <i class="fa-solid fa-wallet w-5 text-center group-hover:text-nexus-accent transition-colors"></i>
+                <span class="font-medium">Finances</span>
+            </button>
+
+            <div class="pt-4 pb-2 px-3 text-xs font-bold text-nexus-muted uppercase tracking-wider">Knowledge</div>
+            <button data-module="archive"
+                class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-nexus-muted hover:bg-nexus-border hover:text-white transition-colors group">
+                <i class="fa-solid fa-box-archive w-5 text-center group-hover:text-nexus-success transition-colors"></i>
+                <span class="font-medium">The Archive</span>
+            </button>
+        </nav>
+
+        <div class="p-4 border-t border-nexus-border">
+            <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-nexus-bg border border-nexus-border">
+                <div
+                    class="w-8 h-8 rounded-full bg-nexus-border flex items-center justify-center text-xs text-nexus-muted">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-medium text-white truncate">Trader</p>
+                    <p class="text-xs text-nexus-muted truncate">Local User</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-nexus-bg relative">
+        <!-- Header -->
+        <header
+            class="h-16 border-b border-nexus-border flex items-center justify-between px-6 bg-nexus-bg/50 backdrop-blur-md z-10">
+            <div class="flex items-center gap-4">
+                <button id="sidebar-toggle" class="text-nexus-muted hover:text-white lg:hidden">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h2 id="page-title" class="text-xl font-semibold text-white">Dashboard</h2>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="w-9 h-9 rounded-full flex items-center justify-center text-nexus-muted hover:bg-nexus-border hover:text-white transition-colors">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+                <button
+                    class="w-9 h-9 rounded-full flex items-center justify-center text-nexus-muted hover:bg-nexus-border hover:text-white transition-colors">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div id="app-content" class="flex-1 overflow-y-auto p-6 scroll-smooth">
+            <!-- Dynamic Content Injected Here -->
+            <div class="animate-pulse space-y-4">
+                <div class="h-48 bg-nexus-card rounded-xl border border-nexus-border"></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="h-64 bg-nexus-card rounded-xl border border-nexus-border"></div>
+                    <div class="h-64 bg-nexus-card rounded-xl border border-nexus-border"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals Container -->
+    <div id="modal-container" class="fixed inset-0 z-50 hidden">
+        <!-- Modals will be injected here -->
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
